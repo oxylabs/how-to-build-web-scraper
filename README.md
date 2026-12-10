@@ -12,6 +12,26 @@
 
 Step by step guide to building a web scraper with Python and JavaScript
 
+- [What does building a web scraper involve?](#what-does-building-a-web-scraper-involve)
+- [Building a Web Scraper with Python](#building-a-web-scraper-with-python)
+- [How to build a web scraper in JavaScript](#how-to-build-a-web-scraper-in-javascript)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
+
+## What does building a web scraper involve?
+
+Every scraper does the same four things: fetch a page, parse the markup, pick out the fields you
+want, and write them somewhere. The language barely matters — this guide builds the same scraper
+twice, once in Python and once in JavaScript, so the four steps are easy to compare.
+
+What differs between a script that works once and one that keeps working is everything around those
+four steps: pages that render their content with JavaScript, requests that are challenged after the
+first few, and markup that changes under you. The last section of each walkthrough is where that
+starts to matter.
+
 ## Building a Web Scraper with Python
 
 ### STEP 1. How to get the HTML?
@@ -289,7 +309,7 @@ writer.writerow(item)
 
 The data is exported to a CSV file. This is the last step of building a web scraper in Python.
 
-### How to build a web scraper in JavaScript
+## How to build a web scraper in JavaScript
 
 Building a web scraper in JavaScript follows the same steps:
 
@@ -421,3 +441,61 @@ getWikiTOC(wiki_python);
 ```
 
 Save the above code as ```wiki_toc.js```, open the terminal, and run ```node wiki_toc.js```. This will save the extracted data in ```wiki_toc.csv``` file.
+
+## Practical use cases
+
+| Use case | Which half of this guide fits |
+| --- | --- |
+| A one-off dataset from static pages | Python, `requests` + Beautiful Soup |
+| Scraping from an existing Node service | JavaScript, Axios + Cheerio |
+| Pages that build their content in the browser | Neither as written — you need a rendered fetch |
+| A scheduled job that must not break | Either, with the fetch moved behind an API |
+| Learning how scraping works | Python, which has the shorter path to a result |
+| Exporting for a spreadsheet or BI tool | Either — both end at CSV |
+
+## Why choose Oxylabs?
+
+- **Access handled for you:** JavaScript rendering, proxy rotation and traffic challenges are the service's problem, not your code's.
+- **Built for scale:** the same infrastructure behind millions of daily requests, with a 195+ country proxy pool underneath.
+- **Output you can use:** Markdown, HTML, structured JSON or a screenshot, chosen per request.
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=how-to-build-web-scraper&groupid=877).
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
+
+## FAQ
+
+### Python or JavaScript for web scraping?
+
+Whichever your project already speaks. Python has the larger parsing ecosystem; JavaScript saves you
+a second runtime if the surrounding service is Node.
+
+### Why does my scraper return an empty result?
+
+Either the content is rendered client-side and is not in the HTML you fetched, or the response is
+not the page you think it is. Print the raw HTML before touching your selectors.
+
+### Is Beautiful Soup or Cheerio faster?
+
+Both are fast enough that the network dominates. Choose on language, not on benchmarks.
+
+### How do I scrape more than one page?
+
+Find the pattern in the pagination URL and loop over it, with a pause between requests. A crawler
+that follows links is a bigger job than this guide covers.
+
+### When is a scraper not the right tool?
+
+When the site offers an API, when the data is behind a login you do not own, or when the volume
+makes maintaining access a project in itself.
+
+## Learn more
+
+- [Web API documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=how-to-build-web-scraper&groupid=877)
+- [Pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=how-to-build-web-scraper&groupid=877)
+- [Integrations and code examples](https://oxylabs.io/resources/integrations?utm_source=github&utm_medium=referral&utm_content=how-to-build-web-scraper&groupid=877)
+- [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=how-to-build-web-scraper&groupid=877)
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=how-to-build-web-scraper&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
